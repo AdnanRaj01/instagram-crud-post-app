@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="form-container">
+
+        <h1>Edit Post</h1>
+
+        <form action="/posts/<%= post.id %>?_method=PUT" method="POST">
+
+            <label for="username">Username:</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                value="<%= post.username %>"
+                required
+            >
+
+
+            <label for="image">Image URL:</label>
+            <input
+                type="text"
+                id="image"
+                name="image"
+                value="<%= post.image %>"
+                required
+            >
+
+
+            <label for="caption">Caption:</label>
+            <textarea
+                id="caption"
+                name="caption"
+                required
+            ><%= post.caption %></textarea>
+
+
+            <label for="comment">Comment:</label>
+
+            <input
+                type="text"
+                id="commentUsername"
+                name="commentUsername"
+                placeholder="Commenter's Username"
+            >
+
+            <textarea
+                id="comment"
+                name="comment"
+                placeholder="Write a comment..."
+            ></textarea>
+
+
+            <button type="submit">
+                Update Post
+            </button>
+
+        </form>
+
+
+        <br>
+
+        <a class="back-btn" href="/posts">
+            Back to Post
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All instagramPosts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>All Instagram Posts</h1>
+
+    <% instagramPosts.forEach(post => { %>
+
+    <div class="post-card">
+
+        <img class="post-image" src="<%= post.image %>" alt="Post Image">
+
+        <div class="post-info">
+
+            <h2><%= post.username %></h2> <br>
+
+            <p><%= post.caption %></p> <br>
+
+            <h3>Comments:</h3>
+
+            <ul>
+                <% post.comments.forEach(comment => { %> <br>
+                    <li> 
+                        <strong><%= comment.username %>:</strong> 
+                        <%= comment.text %>
+                    </li>
+                <% }) %>
+            </ul>
+
+            <div class="buttons">
+
+                <a class="create-btn" href="/posts/<%= post.id %>">
+                    see in details
+                </a>
+
+                <a class="create-btn"  href="/posts/<%= post.id %>/edit">
+                    Edit Post
+                </a>
+
+                <form action="/posts/<%= post.id %>?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit">
+                        Delete Post
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <% }) %>
+
+
+    <br><br>
+
+    <a class="create-btn" href="/posts/new">
+        Create New Instagram Post
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Details</title>
+</head>
+<body>
+    <h1>Here is your post in Details</h1>
+    <div class="post-card">
+        <h2>Username: <%= post.username %></h2>
+
+        <img src="<%= post.image %>" alt="Post Image" width="200">
+
+        <p><%= post.caption %></p>
+
+        <h3>Comments:</h3>
+
+        <ul>
+            <% post.comments.forEach(comment => { %>
+                <li>
+                    <strong><%= comment.username %>:</strong>
+                    <%= comment.text %>
+                </li>
+            <% }) %>
+        </ul>
+
+        <br><br>
+        <a href="/posts">Back to Posts</a>
+    </div>
+</body>
+</html>
